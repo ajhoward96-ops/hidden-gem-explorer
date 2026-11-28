@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Places and the Adventure List live in localStorage via `src/lib/places.ts` (useSyncExternalStore, seed list as server snapshot) — MVP choice; move to Lovable Cloud when accounts/sharing are needed.
+- Leaflet is only imported from `src/components/PlacesMap.tsx`, loaded through `LazyMap` (ClientOnly + lazy) because Leaflet touches `window` at import.
+- Uploaded photos are resized to ≤1000px JPEG data URLs before saving, to stay within browser storage limits.
